@@ -1,5 +1,28 @@
 # Changelog — Unlimited Wars and Claims
 
+## [1.2.1] — 2026-12-03
+
+### Fixed
+- Rebuilt for **CK3 1.21.1** (released 2026-12-03). Seven shipped casus belli files and
+  `00_war_and_peace_triggers.txt` were 1.21.0 copies, so 1.2 silently undid 1.21.1's changes in them
+  and could log errors:
+  - `gdp_republic_wars.txt`: the trade-league monopoly war read `trade_market_owner.county`, but
+    1.21.1 made `trade_market_owner` a character; it now uses vanilla's `trade_market_capital.county`.
+    The trade-league county conquest and commune wars use vanilla's new `county_trade_post_province`.
+  - `gdp_merchant_wars.txt`: merchants could still Seize Realm on kingdoms, which 1.21.1 removed
+    (`seize_realm_kingdom_cb` is now `allowed_for_character = { always = no }`).
+  - `00_claim.txt`: republics need the despot succession law to press claims, as in 1.21.1.
+  - `00_war_and_peace_triggers.txt`: administrative realms' ban on wars against theocratic vassals.
+  - `00_event_war.txt`: the Sons of Lothbrok's Lothian and Galloway hand-over to the Western Isles,
+    the Scandinavian adventurer clean-up, the Azariqa faith split.
+  - `09_mpo_wars.txt`: the nomad overruns change government after the capital moves, and the duchy
+    overrun picks its new capital inside the duchy; the nomad de jure war's cheaper check order.
+  - `07_ep3_wars.txt` (apprehending an adventurer who is already imprisoned) and
+    `10_tgp_japan_wars.txt` (a bloc with no house head).
+- Only vanilla's own changes; every rule edit still applies unchanged and no new casus belli
+  needed the one-title limit. Rule 8's on_action append is unaffected by 1.21.1's change to
+  `on_war_won_defender` (it adds to vanilla's list; vanilla's own effect still runs).
+
 ## [1.2] — 2026-11-23
 
 ### Added
