@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 — 2026-12-03
+
+Checked against **CK3 1.21.1**: nothing the mod relies on changed, so no script changes.
+
+- Fixed: the Forged Lineage secret’s tooltip showed broken text where it should say “his” or “her”.
+  It called `CharHisHer`, which is not a CK3 function; it now uses `GetHerHis`, as vanilla secrets do.
+
 ## 1.1 — 2026-11-19
 
 Compatibility update for **CK3 1.21** (including both November hotfixes). Requires
