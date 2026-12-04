@@ -1,5 +1,13 @@
 # Changelog — Allied AI War Fix
 
+## [1.0.2] — 2026-12-03
+
+### Changed
+- Rebuilt for **CK3 1.21.1**. The game changed one value in `00_war_values.txt`: the AI's bonus for
+  Haesteinn invading Mercia (`viking_conquest_ai_score_value`, `d_hereford` `multiply` 100 -> 1.1, the patch
+  note "AI Haesteinn no longer always invades Mercia"). The 1.0.1 copy would have kept the old value.
+  The fix itself (the same two `is_ai = yes` conditions) is unchanged.
+
 ## [1.0.1] — 2026-11-17
 
 ### Changed
