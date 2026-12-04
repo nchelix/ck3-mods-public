@@ -1,5 +1,20 @@
 # Changelog — Council Automation
 
+## [1.2.3] — 2026-12-03
+
+### Changed
+- Updated for CK3 1.21.1. Regenerated from the patched game; only the "Generated from CK3" version line
+  changed. 1.21.1 edits `task_fabricate_claim`, `task_accept_culture` and adds `task_grow_settlements`,
+  but leaves the three tasks the mod copies (`task_conversion`, `task_promote_culture`,
+  `task_increase_control`), `court_chaplain_conversion_factors` and `window_council.gui` untouched.
+- Checked two 1.21.1 changes the mod touches:
+  - `on_game_start_after_lobby`: vanilla's effect block changed. The mod only adds an
+    `on_actions = { ca_on_game_start }` entry, which is appended, never an `effect` block, so vanilla's new
+    start-up code still runs.
+  - `steward_promote_culture_contextual_bonuses`: vanilla removed the Erudition legacy and Family Business
+    bonuses from Promote Culture. The mod's copy of the task adds the value by name, so it follows vanilla.
+- The local More Game Rules patch is regenerated too (1.0.3), with the same header-only change.
+
 ## [1.2.2] — 2026-11-19
 
 ### Changed
